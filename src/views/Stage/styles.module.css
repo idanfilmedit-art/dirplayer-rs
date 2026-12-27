@@ -1,0 +1,194 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  outline: none;
+}
+
+.stageWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.overlay {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.overlay > * {
+  pointer-events: auto;
+}
+
+.panToggle {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-sm);
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+  opacity: 0.65;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panToggle:hover,
+.panToggle:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.panToggleActive {
+  composes: panToggle;
+  background: rgba(74, 158, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.95);
+  opacity: 1;
+}
+
+.minimap {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-sm);
+  padding: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+  opacity: 0.65;
+  transition: opacity 0.15s;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container .minimap {
+  width: var(--mw) !important;
+  height: var(--mh) !important;
+}
+
+.container .minimapViewport {
+  left: var(--vl) !important;
+  top: var(--vt) !important;
+  width: var(--vw) !important;
+  height: var(--vh) !important;
+}
+
+.minimap:hover,
+.minimap:active {
+  opacity: 1;
+}
+
+.minimapInner {
+  position: relative;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.minimapViewport {
+  position: absolute;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.controlBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--chrome-header);
+  border-top: 1px solid var(--chrome-hairline);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.pickButton {
+  padding: 2px 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* Accent on the border and label only; the fill stays the neutral chip
+   inherited from .pickButton. */
+.pickButtonActive {
+  composes: pickButton;
+  color: var(--accent);
+  border-color: var(--accent);
+  /* The shared emphasis edge — see theme.css. The pixel it adds comes back out
+     of the bottom padding so the chip does not grow when it activates. */
+  border-bottom-width: 2px;
+  padding-bottom: 1px;
+}
+
+/* The global reset strips native form appearance, so the range input has no
+   track at all until it is drawn here. Thumb and fill use the accent; the
+   readout is machine data, so it is mono. */
+.zoomControl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zoomSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 110px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--hairline-strong);
+  cursor: pointer;
+}
+
+.zoomSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+.zoomSlider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+.zoomSlider:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.zoomValue {
+  min-width: 38px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}

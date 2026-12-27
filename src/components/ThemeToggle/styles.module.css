@@ -1,0 +1,54 @@
+/* Three-state control: Auto / Light / Dark. Auto is a real state, not the
+   absence of a choice, so it needs to be visible and selectable. */
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background-color: var(--surface-raised);
+  flex-shrink: 0;
+}
+
+.themeOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover {
+    color: var(--text);
+    background-color: var(--surface-hover);
+  }
+}
+
+/* Outlined, not filled — the accent lives on the edge and the icon. Same rule
+   as the script view switch and the primary buttons. */
+.themeOptionActive {
+  color: var(--accent);
+  background-color: var(--surface);
+  /* Weighted along the bottom like the active tab's marking and the primary
+     button: a 1px ring with a 2px accent edge under it. The band is laid over
+     the ring's own bottom pixel rather than added to it, so the edge is 2px
+     total, not 3px. */
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    inset 0 -2px 0 var(--accent);
+  /* Box is a fixed height, so the band eats into it: nudge the icon up by the
+     1px it would otherwise sit low by. */
+  padding-bottom: 2px;
+
+  &:hover {
+    color: var(--accent);
+    background-color: var(--surface);
+  }
+}

@@ -1,0 +1,274 @@
+/* Virtualized score timeline.
+   Rows and frame cells are absolutely positioned from the virtualizer's
+   offsets, so only what is on screen exists in the DOM. Geometry comes from
+   the custom properties the component sets (--frame-cell-width,
+   --score-row-height, --channel-label-width) — the single source of truth is
+   the constants in index.tsx. */
+
+.scoreOverviewContainer {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  contain: strict;
+}
+
+/* Rows hidden: the element hugs its header instead of filling the panel, and
+   can only ever scroll sideways. */
+.scoreOverviewCollapsed {
+  position: relative;
+  inset: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  contain: content;
+}
+
+.scoreGrid {
+  position: relative;
+  font-size: 10px;
+}
+
+/* The frame-script lane and the ruler, stuck to the top of the scrollport. The
+   corner sticks left as well, so it holds both axes. */
+.scoreGridHeader {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background-color: var(--score-header-bg);
+  border-bottom: 1px solid var(--chrome-hairline);
+}
+
+.headerCorner {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--channel-label-width);
+  box-sizing: border-box;
+  padding-bottom: 2px;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  background-color: var(--score-header-bg);
+  border-right: 1px solid var(--chrome-hairline);
+}
+
+/* Both lanes span the full scroll width; their cells are absolutely placed
+   from the column virtualizer, so the corner above is the only child in flow. */
+.scriptLane,
+.rulerLane {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.scriptLane {
+  top: 0;
+  left: var(--channel-label-width);
+  border-bottom: 1px solid var(--hairline);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--hairline) 0 1px,
+    transparent 1px var(--frame-cell-width)
+  );
+}
+
+.scoreGridBody {
+  position: relative;
+}
+
+.scoreGridRow {
+  position: absolute;
+  left: 0;
+  height: var(--score-row-height);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Parity comes from the channel number (see .rowAlt in index.tsx): virtualized
+   rows are recycled in DOM order, so :nth-child would flicker while scrolling. */
+.rowAlt {
+  background-color: var(--score-row-alt);
+}
+
+.channelLabelCell {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--channel-label-width);
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  border-right: 1px solid var(--chrome-hairline);
+  background-color: var(--score-header-bg);
+  cursor: pointer;
+}
+
+.channelLabelCell:hover {
+  background-color: var(--surface-hover);
+}
+
+.channelLabelCell.selected {
+  background-color: var(--danger-soft);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+/* Same clip treatment as a sprite span, tinted to read as a script. */
+.scriptBar {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--score-scripted);
+  border: 1px solid var(--accent-line);
+  cursor: pointer;
+}
+
+.scriptBar:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.scriptBarSelected {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.scriptBar .spanLabel {
+  color: var(--accent);
+}
+
+.scoreGridFrameCell {
+  position: absolute;
+  top: 0;
+  color: var(--text-dim);
+  width: var(--frame-cell-width);
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  border-left: 1px solid var(--hairline);
+}
+
+/* The frame grid is painted once per lane as a repeating gradient rather than
+   one bordered div per frame — crisper, and it keeps the DOM to a few clips. */
+.channelLane {
+  position: absolute;
+  left: var(--channel-label-width);
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--hairline) 0 1px,
+    transparent 1px var(--frame-cell-width)
+  );
+}
+
+/* One bar per sprite span, sized to its frame range. */
+.span {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--score-sprite);
+  border: 1px solid var(--score-sprite-edge);
+  border-left-width: 2px;
+}
+
+.spanClickable {
+  cursor: pointer;
+}
+
+.spanClickable:hover {
+  background-color: var(--score-sprite-start);
+}
+
+.spanSelected {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Rides the whole clip now, so it has room to be read and to ellipsize. */
+.spanLabel {
+  padding: 0 3px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--score-sprite-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.spanSelected .spanLabel {
+  color: var(--accent);
+}
+
+/* Clicking empty track still selects a frame; mark it without inventing a clip. */
+.emptySelection {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  box-sizing: border-box;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+}
+
+/* Positioned purely from --playhead-frame, which usePlayheadVar writes outside
+   of React. Moving it costs one style recalculation, not a re-render.
+   Two elements rather than one: the header is sticky and therefore its own
+   stacking context, so a single marker could not cross both it and the rows
+   while still passing beneath the pinned channel gutter. */
+.playhead,
+.headerPlayhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--frame-cell-width);
+  pointer-events: none;
+  transform: translateX(
+    calc(var(--channel-label-width) + (var(--playhead-frame, 1) - 1) * var(--frame-cell-width))
+  );
+  border-left: 1px solid var(--score-current);
+  border-right: 1px solid var(--score-current);
+  background-color: color-mix(in srgb, var(--score-current) 16%, transparent);
+}
+
+.playhead {
+  z-index: 2;
+}
+
+/* Inside the header: over the ruler numbers and script bars, under the corner. */
+.headerPlayhead {
+  z-index: 1;
+}
+
+.castMemberLabel {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  font-size: 8px;
+  font-family: var(--font-mono);
+  color: var(--score-sprite-label);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}

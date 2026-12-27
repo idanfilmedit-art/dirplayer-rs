@@ -1,0 +1,79 @@
+/* Transport bar: chrome, like a DAW/editor toolbar. */
+.container {
+  background-color: var(--chrome-header);
+  border-bottom: 1px solid var(--chrome-hairline);
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.mcpButton {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface-raised);
+  color: var(--text-dim);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+.mcpButton:hover {
+  background: var(--surface-hover);
+  border-color: var(--hairline-strong);
+}
+
+.mcpButtonActive {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--success-line);
+  border-radius: var(--r-sm);
+  background: var(--success-bg);
+  color: var(--success);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+.mcpButtonActive:hover {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+
+.mcpContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mcpUrl {
+  font-size: 11px;
+  color: var(--success);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  border-bottom: 1px dashed var(--success-line);
+}
+
+.mcpUrl:hover {
+  color: var(--success);
+}
+
+.mcpPortInput {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 1px 4px;
+  border: 1px solid var(--accent);
+  background-color: var(--surface-sunken);
+  color: var(--text);
+  border-radius: var(--r-sm);
+  outline: none;
+  width: 50px;
+}

@@ -1,0 +1,1030 @@
+/* DirPlayer load screen.
+   Every colour comes from the shared tokens in styles/theme.css, so this screen
+   and the studio follow light/dark together. Like the branded conflict UI's
+   .btn-poly, the accent is carried by *borders, text and thin edges* — never by
+   large filled areas. */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Pinned to the viewport and never scrolled as a whole: the recent-movies
+     list is the one scrollable region, so it absorbs all the height the window
+     has to give instead of pushing the page taller. */
+  height: 100vh;
+  height: 100dvh;
+  padding: 28px 16px 20px;
+  gap: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--bg);
+  /* A single flat wash from the top edge. The big centred radial glow that was
+     here read as a marketing hero; a tool wants an even work surface. */
+  background-image: linear-gradient(180deg, var(--bg-falloff) 0%, var(--bg) 220px);
+  color: var(--text);
+  /* .App centers everything; this screen is a left-aligned document. */
+  text-align: left;
+}
+
+.containerEmpty {
+  justify-content: center;
+}
+
+/* Nothing is competing for the height, so the form can use all of it. */
+.containerEmpty .topPane {
+  max-height: 100%;
+}
+
+/* Brand lockup + form. Sized to its content, but never allowed past ~60% of
+   the window: past that the card body scrolls on its own so a long form (lots
+   of external params) can't squeeze the movie list down to nothing. */
+.topPane {
+  display: flex;
+  flex-direction: column;
+  width: 600px;
+  max-width: 100%;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 62%;
+}
+
+/* Left-aligned to the card edge and separated by a ruler, rather than a
+   centred hero lockup floating above a form. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 22px;
+}
+
+.headerActions {
+  margin-left: auto;
+}
+
+.logo {
+  border-radius: var(--r-md);
+  display: block;
+  flex-shrink: 0;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+/* The wordmark matches the branded overlays exactly (ErrorOverlay and the
+   polyfill's conflict UI): bare `sans-serif` at weight 600, +0.01em. Only the
+   scale and colour differ, since this is the hero lockup and those are
+   watermarks. Don't "fix" the font stack to match the rest of this screen. */
+.title {
+  font-family: sans-serif;
+  font-size: 1.5em;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin: 0;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Mono, because it names the machine's current mode. Same voice as the paths
+   and parameters below it. */
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.68em;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Card */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 0 1 auto;
+  min-height: 0;
+  background-color: var(--surface);
+  background-image: linear-gradient(180deg, var(--bg-falloff) 0%, var(--surface) 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  /* Lit from above: a hairline highlight on the top edge, weight underneath. */
+  box-shadow: var(--shadow-inset-top), var(--shadow-card);
+  overflow: hidden;
+}
+
+.cardBody {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border: 3px solid var(--surface);
+    border-radius: var(--r-sm);
+  }
+}
+
+.cardFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px 18px 13px 22px;
+  flex-shrink: 0;
+  text-align: left;
+  border-top: 1px solid var(--hairline);
+  background-color: var(--surface-raised);
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Form fields */
+
+.fieldContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font-size: 0.72em;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.inputGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  font-size: 0.92em;
+  background-color: var(--surface-sunken);
+  color: var(--text);
+  outline: none;
+  text-align: left;
+  box-shadow: var(--shadow-inset-well);
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover:not(:disabled):not(:focus) {
+    border-color: var(--hairline-strong);
+  }
+
+  &:focus {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-inset-well), 0 0 0 3px var(--focus-ring);
+  }
+
+  &::placeholder {
+    color: var(--text-faint);
+  }
+
+  &:disabled {
+    background-color: var(--surface-raised);
+    color: var(--text-faint);
+  }
+}
+
+/* A projector command line is long, quote-dense and worth reading exactly, so
+   it gets a monospace box that grows downwards rather than a one-line input. */
+.commandInput {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.82em;
+  line-height: 1.45;
+  resize: vertical;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.inputError {
+  border-color: var(--danger);
+
+  &:focus {
+    border-color: var(--danger);
+    box-shadow: var(--shadow-inset-well), 0 0 0 3px var(--danger-soft);
+  }
+}
+
+/* Secondary button (Browse, Fetch & Load) */
+
+.browseButton {
+  padding: 9px 16px;
+  background-color: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.88em;
+  font-weight: 500;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
+
+  &:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: var(--hairline-strong);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    color: var(--text-faint);
+    cursor: default;
+  }
+}
+
+/* Options row (auto-play, etc.) */
+
+.optionsRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.checkboxContainer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88em;
+  color: var(--text-dim);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+
+/* Primary button. Same treatment as the conflict UI's recommended action:
+   a dark chip that the accent outlines rather than floods. */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* Bottom padding is a pixel short of the top so the heavier bottom border
+     below keeps the label optically centred and the button its original height. */
+  padding: 9px 22px 8px;
+  background-color: var(--surface-raised);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  /* Weighted like the active tab's marking (inset 0 2px 0 in theme.css): the
+     same 2px accent edge, so the primary action and the selected document read
+     as the same emphasis language. */
+  border-bottom-width: 2px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font-size: 0.92em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color 0.15s, box-shadow 0.15s, transform 0.08s;
+
+  &:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    background-color: var(--surface-raised);
+    border-color: var(--hairline-strong);
+    color: var(--text-faint);
+    cursor: default;
+  }
+}
+
+/* Load error, in the branded overlay's warning colours */
+
+.errorBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-line);
+  border-radius: var(--r-md);
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--warning-text);
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+.errorMessage {
+  word-break: break-word;
+}
+
+/* External Params - collapsible */
+
+.paramsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paramsToggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.72em;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.paramsToggleArrow {
+  font-size: 0.7em;
+  transition: transform 0.15s;
+}
+
+.paramsToggleArrowOpen {
+  transform: rotate(90deg);
+}
+
+.paramsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 17px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background-color: var(--surface-raised);
+}
+
+.proxyRow {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.hintText {
+  font-size: 0.78em;
+  line-height: 1.55;
+  color: var(--text-faint);
+  margin-top: 6px;
+}
+
+.paramRow {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+/* Keys are short and predictable (sw1, multiuser_websocket_path); values are
+   long URLs. An even split starves the value for no benefit. */
+.paramRow .paramInput:first-child {
+  flex: 0 1 44%;
+}
+
+.paramInput {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  font-size: 0.86em;
+  font-family: var(--font-mono);
+  background-color: var(--surface-sunken);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  &::placeholder {
+    font-family: var(--font-ui);
+    color: var(--text-faint);
+  }
+
+  &:disabled {
+    background-color: var(--surface-raised);
+    color: var(--text-faint);
+  }
+}
+
+.removeParamButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  color: var(--text-faint);
+  font-size: 0.95em;
+  padding: 0;
+  flex-shrink: 0;
+  transition: all 0.15s;
+
+  &:hover:not(:disabled) {
+    background-color: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  &:disabled {
+    color: var(--text-faint);
+    cursor: default;
+  }
+}
+
+.addParamButton {
+  align-self: flex-start;
+  padding: 6px 12px;
+  background: none;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font-size: 0.82em;
+  color: var(--text-dim);
+  transition: all 0.15s;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  &:disabled {
+    color: var(--text-faint);
+    cursor: default;
+  }
+}
+
+/* Recent Movies.
+   Takes every pixel the form leaves over (flex-basis 0 keeps its own content
+   from claiming space back), down to a floor that keeps a few rows visible. */
+
+.recentSection {
+  display: flex;
+  flex-direction: column;
+  width: 600px;
+  max-width: 100%;
+  flex: 1 1 0;
+  min-height: 170px;
+  text-align: left;
+}
+
+.recentHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.recentTitle {
+  font-size: 0.72em;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.recentCount {
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  font-weight: 600;
+  color: var(--text-faint);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  padding: 1px 6px;
+  margin-right: auto;
+}
+
+.clearRecent {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.78em;
+  color: var(--text-faint);
+  padding: 2px 4px;
+  transition: color 0.15s;
+
+  &:hover {
+    color: var(--danger);
+  }
+}
+
+/* Filter */
+
+.searchRow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.searchField {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 11px 9px 33px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  font-size: 0.85em;
+  background-color: var(--surface-sunken);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover:not(:focus) {
+    border-color: var(--hairline-strong);
+  }
+
+  &:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  &::placeholder {
+    color: var(--text-faint);
+  }
+}
+
+.clearSearchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+  color: var(--text-faint);
+  cursor: pointer;
+  font-size: 0.78em;
+  flex-shrink: 0;
+  transition: all 0.15s;
+
+  &:hover {
+    color: var(--text);
+    border-color: var(--hairline-strong);
+  }
+}
+
+/* Scrollable list */
+
+.recentList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border: 3px solid var(--bg);
+    border-radius: var(--r-sm);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
+.recentEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 34px 12px;
+  font-size: 0.85em;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* Folder groups: a label over one panel of rows, so the list reads as a few
+   folders rather than as N floating boxes. */
+
+.recentGroup {
+  margin-bottom: 14px;
+}
+
+.groupHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 4px 4px 7px;
+  border: none;
+  /* Opaque: rows scroll underneath this. Matches the page ground. */
+  background-color: var(--bg);
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.75em;
+  color: var(--text-faint);
+  transition: color 0.15s;
+
+  &:hover {
+    color: var(--text-dim);
+  }
+}
+
+.groupArrow {
+  font-size: 0.7em;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.groupArrowOpen {
+  transform: rotate(90deg);
+}
+
+.groupPath {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  font-family: var(--font-mono);
+}
+
+/* RTL flow puts the ellipsis at the *start*, so a long path loses its shared
+   `file:///Users/…` prefix rather than the version folder that identifies it.
+   The inner span restores LTR rendering for the path text itself. */
+.groupPathHead {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+}
+
+.groupPathHeadText {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.groupPathTail {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.groupCount {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  background-color: var(--surface-raised);
+  border-radius: var(--r-sm);
+  padding: 0 5px;
+  font-size: 0.92em;
+}
+
+.groupRows {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-inset-top);
+}
+
+/* Rows */
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 14px;
+  cursor: pointer;
+  border-top: 1px solid var(--hairline);
+  /* Keyboard focus rides the left edge; inset so nothing shifts. */
+  box-shadow: inset 0 0 0 0 transparent;
+  transition: background-color 0.13s, box-shadow 0.13s;
+
+  &:first-child {
+    border-top: none;
+    border-radius: var(--r-md) var(--r-md) 0 0;
+  }
+
+  &:last-child {
+    border-radius: 0 0 var(--r-md) var(--r-md);
+  }
+
+  &:only-child {
+    border-radius: var(--r-md);
+  }
+
+  &:hover {
+    background-color: var(--surface-hover);
+  }
+}
+
+.recentItemActive {
+  background-color: var(--accent-wash);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.recentItemBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.recentItemTitleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.recentFileName {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92em;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.recentQuery {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+  color: var(--text-faint);
+}
+
+.recentTime {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.recentParams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.paramTag {
+  /* Long values (fakePath, external.*.txt URLs) ellipsize rather than each
+     claiming a whole line; the full text is in the tooltip. */
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 6px;
+  background-color: var(--surface-raised);
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  color: var(--text-dim);
+}
+
+/* Outlined rather than filled, like every other accented chip. */
+.proxyTag {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent);
+}
+
+/* Row actions stay out of the way until the row is under the cursor. */
+
+.recentActions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.13s;
+}
+
+.recentItem:hover .recentActions,
+.recentItem:hover .removeRecentButton,
+.recentItemActive .recentActions,
+.recentItemActive .removeRecentButton,
+.recentActions:focus-within,
+.removeRecentButton:focus {
+  opacity: 1;
+}
+
+.recentActionButton {
+  padding: 5px 13px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font-size: 0.78em;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.loadRecentButton {
+  composes: recentActionButton;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text);
+
+  &:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  &:disabled {
+    color: var(--text-faint);
+    border-color: var(--hairline);
+    cursor: default;
+  }
+}
+
+.removeRecentButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  color: var(--text-faint);
+  font-size: 0.82em;
+  padding: 0;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: all 0.15s;
+
+  &:hover {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+  }
+}
+
+/* Closes the composition: rows scroll away under a hairline instead of just
+   being cut off by the bottom of the window. */
+/* Closes the composition: rows scroll away under the ruler instead of being
+   cut off by the bottom of the window. */
+.recentHint {
+  margin-top: 2px;
+  padding-top: 9px;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.72em;
+  color: var(--text-faint);
+}
+
+.recentHint kbd {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.95em;
+  color: var(--text-dim);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  padding: 0 5px;
+  margin: 0 1px;
+  line-height: 1.5;
+}
+
+/* Wide windows: stop running one narrow ribbon down the middle of a big dark
+   screen. The form takes a fixed column and the library fills the rest, each
+   scrolling on its own. */
+
+@media (min-width: 1000px) {
+  .container {
+    display: grid;
+    /* The form column has to hold a key/value param pair side by side without
+       squeezing either into an unreadable stub. */
+    grid-template-columns: 545px minmax(0, 720px);
+    grid-template-rows: minmax(0, 1fr);
+    justify-content: center;
+    align-items: stretch;
+    column-gap: 36px;
+    padding: 36px 32px 26px;
+  }
+
+  .topPane {
+    width: 100%;
+    align-self: start;
+    max-height: 100%;
+  }
+
+  .header {
+    justify-content: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .recentSection {
+    width: 100%;
+    min-height: 0;
+  }
+
+  /* One pane and nothing to sit beside: centre it again. Restores the base
+     flex layout, including the align-items the grid rule overrode. */
+  .containerEmpty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .containerEmpty .topPane {
+    width: 600px;
+    /* The grid rule's `align-self: start` top-aligns the column there, but this
+       branch is back to a column flex, where the cross axis is horizontal. */
+    align-self: center;
+  }
+
+  .containerEmpty .header {
+    justify-content: center;
+  }
+}
+
+/* First run: the recent list is absent entirely, so say what this thing eats
+   rather than leaving a lone form floating in the dark. */
+.firstRun {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 0 2px;
+  font-size: 0.78em;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+.firstRun code {
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+}

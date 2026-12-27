@@ -1,0 +1,204 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  height: 100%;
+  overflow-y: scroll;
+}
+
+.movieChunksContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chunkToolbar {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  gap: 4px;
+  background-color: var(--chrome-header);
+  border-bottom: 1px solid var(--chrome-hairline);
+  position: relative;
+}
+
+.chunkSearchInput {
+  flex: 1;
+  padding: 4px 22px 4px 6px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  min-width: 0;
+  background-color: var(--surface-sunken);
+  color: var(--text);
+}
+
+.chunkSearchInput:focus {
+  border-color: var(--accent);
+}
+
+.chunkSearchClear {
+  position: absolute;
+  left: calc(50% - 12px);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-faint);
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.chunkSearchClear:hover {
+  color: var(--text);
+}
+
+.chunkCastFilter {
+  padding: 4px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  max-width: 140px;
+  background-color: var(--surface-sunken);
+  color: var(--text);
+}
+
+.chunkCastFilter:focus {
+  border-color: var(--accent);
+}
+
+.chunkTree {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.chunkNode {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.chunkNode:hover {
+  background-color: var(--surface-hover);
+}
+
+.chunkNode:hover .chunkSave {
+  visibility: visible;
+}
+
+.chunkNodeMatch {
+  background-color: var(--match-bg);
+}
+
+.chunkNodeMatch:hover {
+  background-color: var(--match-bg-hover);
+}
+
+.chunkExpander {
+  width: 12px;
+  font-size: 8px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.chunkFourcc {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.chunkId {
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+}
+
+.chunkMember {
+  color: var(--text-dim);
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+.chunkSize {
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+  margin-left: auto;
+}
+
+.chunkSave {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 11px;
+  visibility: hidden;
+  padding-right: 4px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding-left: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.chunkSave:hover {
+  text-decoration: underline;
+}
+
+.chunkNodeSelected {
+  background-color: var(--select-bg);
+}
+
+.chunkNodeSelected:hover {
+  background-color: var(--select-bg-hover);
+}
+
+/* Chunk detail panel */
+
+.chunkDetailEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-faint);
+  font-size: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.chunkDetailContent {
+  height: 100%;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.chunkDetailTitle {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--chrome-hairline);
+  background-color: var(--chrome-header);
+  font-size: 12px;
+}
+
+.optionsContainer {
+  padding: 8px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+

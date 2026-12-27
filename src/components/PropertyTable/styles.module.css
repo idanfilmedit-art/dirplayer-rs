@@ -1,0 +1,97 @@
+.propTable {
+  font-family: var(--font-mono);
+  padding: 2px 0;
+  font-size: 12px;
+  width: fit-content;
+  min-width: 100%;
+}
+
+.propTableScrollable {
+  height: 100%;
+  overflow: auto;
+}
+
+.propRow {
+  display: flex;
+  align-items: baseline;
+  padding: 1px 8px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.propRow:hover {
+  background-color: var(--surface-hover);
+}
+
+.propKey {
+  color: var(--syn-key);
+  flex-shrink: 0;
+  font-weight: 500;
+  padding-right: 8px;
+}
+
+.propTable > .propRow > .propKey {
+  min-width: 120px;
+}
+
+.propValue {
+  flex: 1;
+  min-width: 0;
+}
+
+.propString {
+  color: var(--syn-string);
+}
+
+.propNumber {
+  color: var(--syn-number);
+}
+
+.propBool {
+  color: var(--syn-bool);
+}
+
+.propNull {
+  color: var(--syn-null);
+  font-style: italic;
+}
+
+.propColor {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.propColorSwatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  vertical-align: middle;
+}
+
+.propArray {
+  color: var(--text);
+}
+
+.propExpandToggle {
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+  font-size: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+.propExpandToggle:hover {
+  text-decoration: underline;
+}
+
+.propNested {
+  margin-left: 4px;
+  border-left: 1px solid var(--hairline);
+  padding-left: 2px;
+}

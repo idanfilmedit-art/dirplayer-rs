@@ -1,0 +1,116 @@
+/* Score inspector.
+   The frame strip and channel list are virtualized (see index.tsx); cells and
+   rows are absolutely positioned from the virtualizer's offsets, and the
+   playhead is driven by the --playhead-frame custom property rather than by
+   re-rendering on every frame tick. */
+
+.container {
+  width: 100%;
+}
+
+.channelsButton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+
+
+
+
+
+
+
+
+.channelList {
+  height: 300px;
+  overflow-y: auto;
+  contain: strict;
+}
+
+.channelRow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  text-align: left;
+  border: 1px solid transparent;
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover {
+    background-color: var(--surface-hover);
+  }
+
+  &.selected {
+    background-color: var(--select-bg);
+  }
+}
+
+/* See ScoreTimeline: parity follows the channel, not the recycled DOM row. */
+.channelRowAlt {
+  background-color: var(--score-row-alt);
+}
+
+.channelNumber {
+  flex-shrink: 0;
+  min-width: 22px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+  text-align: right;
+}
+
+.scoreTimelineButton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* The score block: one scroller holding the script lane, the ruler and the
+   channel rows. Collapsed, it shrinks to just the sticky header. */
+.timelineBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionToggle {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  text-align: left;
+  background-color: var(--chrome-header);
+  border-bottom: 1px solid var(--chrome-hairline);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.sectionToggle:hover {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.timelineContainer {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+/* Collapsed, the timeline sizes itself to its header (plus any scrollbar), so
+   the container must not impose a height of its own. */
+.timelineContainerCollapsed {
+  height: auto;
+}

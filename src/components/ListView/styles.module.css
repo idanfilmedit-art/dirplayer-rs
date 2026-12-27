@@ -1,0 +1,26 @@
+
+.selectedListItem {
+  background-color: var(--select-bg);
+}
+
+.listItem {
+  width: 100%;
+  display: flex;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: var(--surface-hover);
+  }
+
+  /* The reset strips buttons bare, so rows had no padding and centred text. */
+  > button {
+    width: 100%;
+    min-width: 0;
+    padding: 3px 8px;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+

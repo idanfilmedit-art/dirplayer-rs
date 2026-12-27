@@ -1,0 +1,159 @@
+.container {
+  text-align: left;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.evalSection {
+  padding: 8px;
+}
+
+.inputGroup {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.commandInput {
+  flex: 1;
+  padding: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background-color: var(--surface-sunken);
+  color: var(--text);
+}
+
+.commandInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Primary action, same chip treatment as the load screen and the branded
+   conflict UI: the accent outlines the button instead of flooding it. */
+.evalButton {
+  /* Bottom padding is a pixel short of the top, so the heavier bottom border
+     keeps the label centred and the button its original height. */
+  padding: 0.5rem 1rem calc(0.5rem - 1px);
+  background-color: var(--surface-raised);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  /* The shared emphasis edge — see theme.css. */
+  border-bottom-width: 2px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.evalButton:hover {
+  background-color: var(--surface-hover);
+}
+
+.evalButton:active {
+  background-color: var(--surface-hover);
+}
+
+.clearButton {
+  padding: 0.5rem 1rem;
+  background-color: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.clearButton:hover {
+  background-color: var(--surface-hover);
+}
+
+.clearButton:active {
+  background-color: var(--surface-hover);
+}
+
+.debugMessages {
+  white-space: pre-wrap;
+  flex: 1;
+  overflow-y: scroll;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+  padding: 8px;
+}
+
+.bitmapCanvas {
+  display: block;
+  max-width: 100%;
+  margin: 4px 0;
+  border: 1px solid var(--hairline-strong);
+}
+
+.datumInspector {
+  margin: 2px 0;
+}
+
+.datumLoading {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.datumExpandable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.datumExpandable:hover {
+  text-decoration: underline;
+}
+
+.datumToggle {
+  font-size: 0.75em;
+  color: var(--accent);
+}
+
+.datumChildren {
+  margin-left: 12px;
+  border-left: 1px solid var(--hairline);
+  padding-left: 8px;
+}
+
+.datumEntry {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.datumKey {
+  color: var(--syn-key);
+  font-weight: 600;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.85em;
+}
+
+.pagination button {
+  background: none;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  padding: 1px 6px;
+  cursor: pointer;
+  font-size: 0.85em;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
